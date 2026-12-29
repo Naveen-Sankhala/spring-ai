@@ -1,0 +1,31 @@
+server:
+ port: 8083
+ servlet:
+  context-path: /dockermodel
+
+spring:
+ application:
+   name: dockermodel
+ ai:
+  openai:
+   api-key: dummy
+   chat:
+    options:
+     model: ai/gemma3
+    base-url: "http://localhost:12434/engines"
+
+#================================
+# logging
+#================================
+#Log files rotate when they reach 10 MB If Change Then Configured...
+logging:
+ #file:
+  #name: D://Bank-App/logs/openai.log 
+  #max-size: 1KB
+  #max-history: 5
+ pattern:
+  console: "%green(%d{yyyy-MM-dd HH:mm:ss}) %blue(%-5level) %red([%thread]) %yellow(%logger{36}) - %msg%n"
+  #file: "%green(%d{yyyy-MM-dd HH:mm:ss}) %blue(%-5level) %red([%thread]) %yellow(%logger{36}) - %msg%n"
+ level:
+  root: INFO
+  org.springframework.ai: DEBUG
